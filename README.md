@@ -1,4 +1,4 @@
-# HorizonGuard Native
+  # HorizonGuard Native
 
 Native anti-ESP, anti-X-ray, and base-concealment plugin for HorizonsX.
 
@@ -32,58 +32,68 @@ HorizonGuard is distributed as a compiled Windows plugin. The source is kept pri
 
 to keep this trusted i will send the Source code to trusted people to inspect.
 
-## Performance testing
+## Performance
 
-### 66 clients generating new chunks with and without HorizonGuard
+HorizonGuard is designed to provide server-side anti-ESP, anti-X-ray, and base protection while maintaining stable server performance.
 
-Two five-minute runs on the same Ryzen 7 7800X3D Windows host and HorizonsX engine used separate fresh worlds with the same seed, view distance 10, and simulation distance 3. Each run had 22 stationary underground clients, 22 stationary surface clients, and 22 clients moving at sprint pace into new terrain. The no-plugin run used an empty plugins folder.
+### Test environment
 
-| Build | Moving clients' terrain | Median TPS | Lowest sampled TPS | Median tick time | Median CPU cores | Median resident RAM | Saved chunks after shutdown |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| No plugin | New chunks | 20.00 | 19.89 | 12.79 ms | 3.05 | 1080 MiB | 32,268 |
-| HorizonGuard 1.1.22 | New chunks | 20.00 | 19.75 | 16.42 ms | 3.33 | 1366 MiB | 31,620 |
-| HorizonGuard 1.0.58 | Pre-generated chunks | 20.00 | — | 10.15 ms | — | — | — |
+- **CPU:** AMD Ryzen 7 7800X3D (8 cores, 16 threads)
+- **RAM:** 16 GiB
+- **OS:** Windows 11 Pro 64-bit
+- **Server:** HorizonsX
+- **View distance:** 10
+- **Simulation distance:** 3
+- **Test duration:** 5 minutes per configuration
 
-Tick time for the fresh-chunk runs is the median of 30 average tick-time samples taken every 10 seconds. The historical 1.0.58 figure is from the published 66-client test with pre-generated routes. Use the two new-chunk rows for a direct plugin-on versus plugin-off comparison.
+The server and simulated clients ran on the same PC.
 
-All 66 clients stayed connected at every sample, and the final server positions confirmed that all 22 moving clients advanced into new terrain. The moving clients traveled an average of 1,698 blocks without the plugin and 1,698 blocks with it. CPU and memory are for the whole server process. Saved chunk totals include spawn and warm-up. Each configuration ran once, so the measured difference can include ordinary run-to-run variation.
+### HorizonGuard 1.1.22 — 66-client stress test
 
-#### HorizonGuard has a small performance cost under extreme testing conditions. It makes base-finding and xray cheats far less effective while keeping gameplay as close to vanilla as possible.
+Both tests used fresh worlds with identical seeds and the following client distribution:
 
-### Latest 1.0.58 optimization benchmarks (before vs. after)
+- 22 stationary underground clients.
+- 22 stationary surface clients.
+- 22 clients sprinting into newly generated terrain.
 
-These tests compare the **previous HorizonGuard build against the optimized 1.0.58 build**, with HorizonGuard enabled in both. They do **not** measure plugin-on versus plugin-off overhead.
+| Metric | Without HorizonGuard | With HorizonGuard |
+| --- | ---: | ---: |
+| Median TPS | 20.00 | 20.00 |
+| Lowest sampled TPS | 19.89 | 19.75 |
+| Median tick time | 12.79 ms | 16.42 ms |
+| Median CPU usage | 3.05 cores | 3.33 cores |
+| Median RAM usage | 1080 MiB | 1366 MiB |
+| Saved chunks | 32,268 | 31,620 |
+| Average distance travelled | 1,698 blocks | 1,698 blocks |
+| Connected clients | 66/66 | 66/66 |
 
-Each workload ran for **five minutes after staggered joins and warm-up**, with clients occupying separate chunks. The mixed run had **22 stationary underground, 22 stationary above ground, and 22 moving through pre-generated terrain**; all 22 moving routes were checked against **1,600 saved chunks**. The reported values are medians from the sustained measurement windows, not join-time performance.
+### Performance impact
 
-| Metric | 50 above ground | 50 underground | 66 mixed* |
-| --- | ---: | ---: | ---: |
-| **TPS before** | 20.00 | 20.01 | 19.96 |
-| **TPS v1.0.58** | 20.00 | 20.00 | 20.00 |
-| Median tick time before | 7.88 ms | 16.60 ms | 11.82 ms |
-| Median tick time v1.0.58 | 7.95 ms | 9.66 ms | 10.15 ms |
-| Tick-time v1.0.58 | +0.9% | **41.8% lower** | **14.1% lower** |
+- **TPS:** Unchanged at 20.00 median TPS.
+- **Tick time:** Increased by 3.63 ms (+28.4%).
+- **CPU usage:** Increased by 9.2%.
+- **RAM usage:** Increased by 286 MiB (+26.5%).
 
-*66 mixed = 22 underground, 22 above ground, and 22 moving clients.*
+HorizonGuard maintained full median TPS throughout the
+stress test, with median tick times remaining comfortably
+below the 50 ms tick budget.
 
+All 66 clients remained connected at every measurement,
+and moving clients covered the same average distance
+with and without HorizonGuard.
 
-For the 50-client underground workload, median server CPU use also fell from **0.49 to 0.33 equivalent cores** (about **32.7% lower**). The small surface tick-time increase is not enough on its own to establish a meaningful regression. All **17 automated tests passed**. These are simulated-client workloads; they do not establish performance with the same number of real players performing arbitrary gameplay actions.
+### Recommendations
 
-#### What changed in optimized 1.0.58
+Pre-generating frequently explored terrain is recommended
+to reduce live chunk-generation costs and leave more
+processing capacity for gameplay and server-side protection.
 
-- **Batch nearby block reads** instead of repeatedly querying individual positions.
-- **Cache collision facts by block state** to avoid repeating equivalent calculations.
-- **Invalidate cached positions when blocks change** to keep visibility decisions current.
-- **Reuse player position and configuration data** during visibility checks.
-- **Batch nearby chest reveals** to reduce repeated work and packet handling.
-- **Skip effect parsing for unrelated packets** to avoid unnecessary processing.
+### Benchmark notes
 
-The shared safety cap remains **300,000 block-fact queries per rolling 10 seconds**, configurable in `plugins/HorizonGuardNative/config.yml`. The optimization reduces query demand before the cap is reached; the cap is not a benchmark result. The optimized 1.0.58 DLL and this cap setting were applied to `my-server` after testing.
+Tick times are based on 30 average tick-time samples
+collected at 10-second intervals. CPU and memory measurements
+represent the entire server process.
 
-### Improving server performance
-
-**Test rig** — AMD Ryzen 7 7800X3D (8 cores, 16 threads), 16 GiB installed RAM, Windows 11 Pro 64-bit. HorizonsX and the test bots ran on the same PC.
-
-Fresh chunk generation can place a substantial load on the server. The latest five-minute comparisons above use pre-generated terrain for moving clients and compare the earlier build against the optimized 1.0.58 build. They do not measure HorizonGuard against an empty plugin directory.
-
-**Recommendation:** Pre-generate the areas players are likely to explore where practical, whether or not you use HorizonGuard. This reduces live terrain-generation work and should help server performance, although it does not remove all chunk-loading or packet-processing costs. The mixed benchmark above uses pre-generated routes, but additional plugin-on versus plugin-off tests would be needed to quantify HorizonGuard overhead.
+Each configuration was tested once using simulated clients.
+Actual performance may vary depending on hardware, player
+activity, world complexity, and other installed plugins.
