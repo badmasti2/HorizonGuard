@@ -38,10 +38,13 @@ to keep this trusted i will send the Source code to trusted people to inspect.
 
 Two five-minute runs on the same Ryzen 7 7800X3D Windows host and HorizonsX engine used separate fresh worlds with the same seed, view distance 10, and simulation distance 3. Each run had 22 stationary underground clients, 22 stationary surface clients, and 22 clients moving at sprint pace into new terrain. The no-plugin run used an empty plugins folder.
 
-| Build | Median TPS | Lowest sampled TPS | Median CPU cores | Median resident RAM | Saved chunks after shutdown |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| No plugin | 20.00 | 19.89 | 3.05 | 1080 MiB | 32,268 |
-| HorizonGuard 1.1.22 | 20.00 | 19.75 | 3.33 | 1366 MiB | 31,620 |
+| Build | Moving clients' terrain | Median TPS | Lowest sampled TPS | Median tick time | Median CPU cores | Median resident RAM | Saved chunks after shutdown |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No plugin | New chunks | 20.00 | 19.89 | 12.79 ms | 3.05 | 1080 MiB | 32,268 |
+| HorizonGuard 1.1.22 | New chunks | 20.00 | 19.75 | 16.42 ms | 3.33 | 1366 MiB | 31,620 |
+| HorizonGuard 1.0.58 | Pre-generated chunks | 20.00 | — | 10.15 ms | — | — | — |
+
+Tick time for the fresh-chunk runs is the median of 30 average tick-time samples taken every 10 seconds. The historical 1.0.58 figure is from the published 66-client test with pre-generated routes. Use the two new-chunk rows for a direct plugin-on versus plugin-off comparison.
 
 All 66 clients stayed connected at every sample, and the final server positions confirmed that all 22 moving clients advanced into new terrain. The moving clients traveled an average of 1,698 blocks without the plugin and 1,698 blocks with it. CPU and memory are for the whole server process. Saved chunk totals include spawn and warm-up. Each configuration ran once, so the measured difference can include ordinary run-to-run variation.
 
