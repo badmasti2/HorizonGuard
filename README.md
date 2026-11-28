@@ -50,7 +50,7 @@ The server and simulated clients ran on the same PC.
 
 ### HorizonGuard 1.1.22 — 66-client stress test
 
-Both tests used fresh worlds with identical seeds and the following client distribution:
+All three tests used fresh worlds with identical seeds and the following client distribution:
 
 - 22 stationary underground clients.
 - 22 stationary surface clients.
@@ -60,11 +60,11 @@ Both tests used fresh worlds with identical seeds and the following client distr
 | :--- | :---: | :---: | :---: | :---: |
 | Vanilla | 20.00 | 12.79 ms | 3.05 cores | 1080 MiB |
 | HorizonGuard 1.1.22 newer| 20.00 | 16.42 ms | 3.33 cores | 1366 MiB |
-| HorizonGuard 1.0.58* older | 20.00 | 10.15 ms | N/A | N/A |
+| HorizonGuard 1.0.58 query-cap | 20.00 | 14.13 ms | 3.26 cores | 1372 MiB |
 
-*Version 1.0.58 was tested using pre-generated terrain.*
+The older row uses an archived 1.0.58 query-cap DLL. Its checksum differs from the 1.0.58 download on GitHub. It ran the same five-minute fresh-chunk workload, with all 66 clients still connected at every sample. Its moving clients averaged 1,698 blocks traveled.
 
-### Performance impact
+### Performance impact of 1.1.22 versus the no-plugin baseline
 
 - **TPS:** Unchanged at 20.00 median TPS.
 - **Tick time:** Increased by 3.63 ms (+28.4%).
