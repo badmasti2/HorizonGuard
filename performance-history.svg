@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="670" viewBox="0 0 960 670" role="img" aria-labelledby="title description">
 <title id="title">HorizonGuard historical tick-time benchmarks</title>
 <desc id="description">Nine horizontal bars showing historical benchmark results. Different bot counts and statistical measures are labelled. Lower is better; these are not controlled comparisons across versions.</desc>
-<rect width="960" height="622" rx="16" fill="#111827"/>
+<rect width="960" height="670" rx="16" fill="#111827"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="32" y="45" fill="#f9fafb" font-size="26" font-weight="700">HorizonGuard performance history</text>
 <text x="32" y="73" fill="#cbd5e1" font-size="15">Tick time in milliseconds (ms) • Lower is better</text>
 <text x="32" y="112" fill="#94a3b8" font-size="12" font-weight="700">VERSION / CLIENTS / STATISTIC</text>
 <line x1="260" y1="125" x2="260" y2="544" stroke="#334155" stroke-dasharray="0"/><text x="260" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">0 ms</text>
 <line x1="410" y1="125" x2="410" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="410" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">25 ms</text>
-<line x1="560" y1="125" x2="560" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="560" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">50 ms</text>
+<text x="560" y="115" fill="#fbbf24" text-anchor="middle" font-size="12" font-weight="700">50 ms</text>
 <line x1="710" y1="125" x2="710" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="710" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">75 ms</text>
 <line x1="860" y1="125" x2="860" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="860" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">100 ms</text>
 <text x="32" y="150" fill="#f1f5f9" font-size="15" font-weight="700">1.0.29</text><text x="121" y="150" fill="#cbd5e1" font-size="13">7 bots · Mean</text><rect x="260" y="133" width="68.16" height="25" rx="4" fill="#64748b"/><text x="337.15999999999997" y="151" fill="#f1f5f9" font-size="14" font-weight="700">11.36</text>
@@ -20,7 +20,15 @@
 <text x="32" y="420" fill="#f1f5f9" font-size="15" font-weight="700">1.0.48</text><text x="121" y="420" fill="#cbd5e1" font-size="13">30 bots · P95</text><rect x="260" y="403" width="319.14" height="25" rx="4" fill="#60a5fa"/><text x="588.14" y="421" fill="#f1f5f9" font-size="14" font-weight="700">53.19</text>
 <text x="32" y="465" fill="#f1f5f9" font-size="15" font-weight="700">Vanilla</text><text x="121" y="465" fill="#cbd5e1" font-size="13">66 bots · Median</text><rect x="260" y="448" width="76.74" height="25" rx="4" fill="#94a3b8"/><text x="345.74" y="466" fill="#f1f5f9" font-size="14" font-weight="700">12.79</text>
 <text x="32" y="510" fill="#f1f5f9" font-size="15" font-weight="700">1.1.22</text><text x="121" y="510" fill="#cbd5e1" font-size="13">66 bots · Median</text><rect x="260" y="493" width="98.52" height="25" rx="4" fill="#34d399"/><text x="367.52" y="511" fill="#f1f5f9" font-size="14" font-weight="700">16.42</text>
-<line x1="32" y1="556" x2="928" y2="556" stroke="#334155"/>
-<text x="32" y="578" fill="#cbd5e1" font-size="13">Historical tests differ in workload and statistic (mean, P95 or median).</text>
-<text x="32" y="599" fill="#cbd5e1" font-size="13">Only the final two 66-client bars are a matched vanilla-versus-plugin comparison.</text>
+<line x1="560" y1="125" x2="560" y2="544" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85"/>
+<line x1="32" y1="550" x2="928" y2="550" stroke="#334155"/>
+<g font-size="12" fill="#e2e8f0">
+<rect x="32" y="568" width="14" height="14" rx="3" fill="#64748b"/><text x="52" y="579">Historical mean</text>
+<rect x="200" y="568" width="14" height="14" rx="3" fill="#60a5fa"/><text x="220" y="579">Historical P95</text>
+<rect x="365" y="568" width="14" height="14" rx="3" fill="#94a3b8"/><text x="385" y="579">Vanilla median</text>
+<rect x="535" y="568" width="14" height="14" rx="3" fill="#34d399"/><text x="555" y="579">1.1.22 median</text>
+<line x1="715" y1="575" x2="737" y2="575" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/><text x="745" y="579">20 TPS tick budget</text>
+</g>
+<text x="32" y="614" fill="#cbd5e1" font-size="13">Historical tests differ in workload and statistic (mean, P95 or median).</text>
+<text x="32" y="635" fill="#cbd5e1" font-size="13">Only the final two bars are a matched vanilla-versus-plugin comparison (one run each).</text>
 </g></svg>

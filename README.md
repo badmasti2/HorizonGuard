@@ -102,7 +102,7 @@ Both configurations used fresh worlds with identical seeds. The workload consist
 | **HorizonGuard 1.1.22** | **20.00** | **16.42 ms** | **3.33 cores** | **1,366 MiB** |
 | Difference | 0.00 | +3.63 ms (+28.4%) | +9.2% | +286 MiB (+26.5%) |
 
-The median tick time remained below the 50 ms budget for 20 TPS, leaving approximately 67% of that budget unused at the median. All 66 clients remained connected at every measurement, and moving clients covered the same average distance in both configurations.
+The median tick time remained below the 50 ms budget for 20 TPS, leaving approximately 67% of that budget unused at the median. All 66 clients remained connected at every measurement, and moving clients covered the same average distance in both configurations. Each configuration was tested once, so these results are indicative rather than definitive.
 
 ### Historical tick-time benchmarks
 
@@ -111,12 +111,9 @@ The median tick time remained below the 50 ms budget for 20 TPS, leaving approxi
 Lower is better. Historical tests use different client counts, terrain conditions and tick-time statistics, so the chart shows recorded results rather than a controlled speed comparison between every version. The broken 1.0.58 build is excluded.
 
 <details>
-
-## These results are doing different tests and are messured differently but there is still a clear performance improvment and it holds up well to vanilla no mods.
-   
 <summary><strong>View historical benchmark data</strong></summary>
 
-<br>
+These results come from different tests and were measured using different statistics. Some historical tests suggest performance improvements, but the data does not establish a consistent version-to-version speed increase. The 66-client test indicates an additional 3.63 ms of median tick time over vanilla.
 
 | Version | Simulated clients | Statistic | Tick time |
 | :--- | ---: | :--- | ---: |
@@ -130,7 +127,7 @@ Lower is better. Historical tests use different client counts, terrain condition
 | Vanilla (HorizonsX) | 66 | Median | 12.79 ms |
 | **1.1.22** | **66** | **Median** | **16.42 ms** |
 
-An alternate 30-client test reported P95 tick times of 54.46 ms for 1.0.47 and 63.19 ms for 1.0.48. Only the final two rows are a matched vanilla-versus-plugin comparison.
+The listed 30-client P95 result decreased from 74.46 ms (1.0.47) to 53.19 ms (1.0.48), but an alternate 30-client test reported an increase from 54.46 ms to 63.19 ms. These mixed results do not establish a consistent improvement. Only the final two rows are a matched vanilla-versus-plugin comparison.
 
 </details>
 
