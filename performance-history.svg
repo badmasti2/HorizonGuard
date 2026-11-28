@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title description">
+<title id="title">HorizonGuard historical tick-time benchmarks</title>
+<desc id="description">Nine horizontal bars showing historical benchmark results. Different bot counts and statistical measures are labelled. Lower is better; these are not controlled comparisons across versions.</desc>
+<rect width="960" height="622" rx="16" fill="#111827"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="45" fill="#f9fafb" font-size="26" font-weight="700">HorizonGuard performance history</text>
+<text x="32" y="73" fill="#cbd5e1" font-size="15">Tick time in milliseconds (ms) • Lower is better</text>
+<text x="32" y="112" fill="#94a3b8" font-size="12" font-weight="700">VERSION / CLIENTS / STATISTIC</text>
+<line x1="260" y1="125" x2="260" y2="544" stroke="#334155" stroke-dasharray="0"/><text x="260" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">0 ms</text>
+<line x1="410" y1="125" x2="410" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="410" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">25 ms</text>
+<line x1="560" y1="125" x2="560" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="560" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">50 ms</text>
+<line x1="710" y1="125" x2="710" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="710" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">75 ms</text>
+<line x1="860" y1="125" x2="860" y2="544" stroke="#334155" stroke-dasharray="3 5"/><text x="860" y="115" fill="#94a3b8" text-anchor="middle" font-size="12">100 ms</text>
+<text x="32" y="150" fill="#f1f5f9" font-size="15" font-weight="700">1.0.29</text><text x="121" y="150" fill="#cbd5e1" font-size="13">7 bots · Mean</text><rect x="260" y="133" width="68.16" height="25" rx="4" fill="#64748b"/><text x="337.15999999999997" y="151" fill="#f1f5f9" font-size="14" font-weight="700">11.36</text>
+<text x="32" y="195" fill="#f1f5f9" font-size="15" font-weight="700">1.0.30</text><text x="121" y="195" fill="#cbd5e1" font-size="13">7 bots · Mean</text><rect x="260" y="178" width="70.20" height="25" rx="4" fill="#64748b"/><text x="339.2" y="196" fill="#f1f5f9" font-size="14" font-weight="700">11.70</text>
+<text x="32" y="240" fill="#f1f5f9" font-size="15" font-weight="700">1.0.45</text><text x="121" y="240" fill="#cbd5e1" font-size="13">10 bots · Mean</text><rect x="260" y="223" width="543.72" height="25" rx="4" fill="#64748b"/><text x="812.72" y="241" fill="#f1f5f9" font-size="14" font-weight="700">90.62</text>
+<text x="32" y="285" fill="#f1f5f9" font-size="15" font-weight="700">1.0.46</text><text x="121" y="285" fill="#cbd5e1" font-size="13">10 bots · Mean</text><rect x="260" y="268" width="282.96" height="25" rx="4" fill="#64748b"/><text x="551.96" y="286" fill="#f1f5f9" font-size="14" font-weight="700">47.16</text>
+<text x="32" y="330" fill="#f1f5f9" font-size="15" font-weight="700">1.0.47</text><text x="121" y="330" fill="#cbd5e1" font-size="13">20 bots · P95</text><rect x="260" y="313" width="258.54" height="25" rx="4" fill="#60a5fa"/><text x="527.54" y="331" fill="#f1f5f9" font-size="14" font-weight="700">43.09</text>
+<text x="32" y="375" fill="#f1f5f9" font-size="15" font-weight="700">1.0.47</text><text x="121" y="375" fill="#cbd5e1" font-size="13">30 bots · P95</text><rect x="260" y="358" width="446.76" height="25" rx="4" fill="#60a5fa"/><text x="715.76" y="376" fill="#f1f5f9" font-size="14" font-weight="700">74.46</text>
+<text x="32" y="420" fill="#f1f5f9" font-size="15" font-weight="700">1.0.48</text><text x="121" y="420" fill="#cbd5e1" font-size="13">30 bots · P95</text><rect x="260" y="403" width="319.14" height="25" rx="4" fill="#60a5fa"/><text x="588.14" y="421" fill="#f1f5f9" font-size="14" font-weight="700">53.19</text>
+<text x="32" y="465" fill="#f1f5f9" font-size="15" font-weight="700">Vanilla</text><text x="121" y="465" fill="#cbd5e1" font-size="13">66 bots · Median</text><rect x="260" y="448" width="76.74" height="25" rx="4" fill="#94a3b8"/><text x="345.74" y="466" fill="#f1f5f9" font-size="14" font-weight="700">12.79</text>
+<text x="32" y="510" fill="#f1f5f9" font-size="15" font-weight="700">1.1.22</text><text x="121" y="510" fill="#cbd5e1" font-size="13">66 bots · Median</text><rect x="260" y="493" width="98.52" height="25" rx="4" fill="#34d399"/><text x="367.52" y="511" fill="#f1f5f9" font-size="14" font-weight="700">16.42</text>
+<line x1="32" y1="556" x2="928" y2="556" stroke="#334155"/>
+<text x="32" y="578" fill="#cbd5e1" font-size="13">Historical tests differ in workload and statistic (mean, P95 or median).</text>
+<text x="32" y="599" fill="#cbd5e1" font-size="13">Only the final two 66-client bars are a matched vanilla-versus-plugin comparison.</text>
+</g></svg>

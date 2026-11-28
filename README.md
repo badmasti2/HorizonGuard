@@ -91,3 +91,23 @@ represent the entire server process.
 Each configuration was tested once using simulated clients.
 Actual performance may vary depending on hardware, player
 activity, world complexity, and other installed plugins.
+
+## Historical tick-time benchmarks
+
+![HorizonGuard historical tick-time bar chart](performance-history.svg)
+
+Selected historical README benchmarks, including every version with recovered tick-time figures. Lower is better. The broken 1.0.58 build is excluded.
+
+| Version | Simulated clients | Tick-time statistic | Tick time |
+| :--- | ---: | :--- | ---: |
+| 1.0.29 | 7 | Mean | 11.36 ms |
+| 1.0.30 | 7 | Mean | 11.70 ms |
+| 1.0.45 | 10 | Mean | 90.62 ms |
+| 1.0.46 | 10 | Mean | 47.16 ms |
+| 1.0.47 | 20 | P95 | 43.09 ms |
+| 1.0.47 | 30 | P95 | 74.46 ms |
+| 1.0.48 | 30 | P95 | 53.19 ms |
+| Vanilla | 66 | Median | 12.79 ms |
+| 1.1.22 | 66 | Median | 16.42 ms |
+
+Historical workloads, world generation conditions and measurement methods differ; these results should not be interpreted as a controlled version-to-version speed comparison. An alternate 30-client test reported P95 times of 54.46 ms for 1.0.47 and 63.19 ms for 1.0.48. The latest median values are based on sampled average tick times. Only the final two 66-client rows are the matched vanilla-versus-plugin comparison.
