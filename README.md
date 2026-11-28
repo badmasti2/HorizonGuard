@@ -167,7 +167,11 @@ Source code may be shared with trusted reviewers for inspection. As with any thi
 ## Support
 
 If you encounter a compatibility issue, performance regression or protection bug, open a [GitHub issue](https://github.com/badmasti2/HorizonGuard/issues) with your HorizonGuard version, HorizonsX version, relevant configuration and reproduction steps. Remove any private information before posting logs.
-#### 100% codex vibe coded but spent alot of time on it so its good. (GPT-6.2 Sol)
+## Development
+
+HorizonGuard was developed entirely using OpenAI Codex
+(GPT-6.2 Sol), with extensive human direction, testing,
+debugging and performance optimisation.
 ---
 
 <div align="center">
