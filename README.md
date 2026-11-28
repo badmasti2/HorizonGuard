@@ -56,16 +56,13 @@ Both tests used fresh worlds with identical seeds and the following client distr
 - 22 stationary surface clients.
 - 22 clients sprinting into newly generated terrain.
 
-| Metric | Without HorizonGuard | With HorizonGuard |
-| --- | ---: | ---: |
-| Median TPS | 20.00 | 20.00 |
-| Lowest sampled TPS | 19.89 | 19.75 |
-| Median tick time | 12.79 ms | 16.42 ms |
-| Median CPU usage | 3.05 cores | 3.33 cores |
-| Median RAM usage | 1080 MiB | 1366 MiB |
-| Saved chunks | 32,268 | 31,620 |
-| Average distance travelled | 1,698 blocks | 1,698 blocks |
-| Connected clients | 66/66 | 66/66 |
+| Version | TPS | Tick time | CPU | RAM |
+| :--- | :---: | :---: | :---: | :---: |
+| Vanilla | 20.00 | 12.79 ms | 3.05 cores | 1080 MiB |
+| HorizonGuard 1.1.22 | 20.00 | 16.42 ms | 3.33 cores | 1366 MiB |
+| HorizonGuard 1.0.58* | 20.00 | 10.15 ms | N/A | N/A |
+
+*Version 1.0.58 was tested using pre-generated terrain.*
 
 ### Performance impact
 
