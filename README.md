@@ -59,8 +59,8 @@ Both tests used fresh worlds with identical seeds and the following client distr
 | Version | TPS | Tick time | CPU | RAM |
 | :--- | :---: | :---: | :---: | :---: |
 | Vanilla | 20.00 | 12.79 ms | 3.05 cores | 1080 MiB |
-| HorizonGuard 1.1.22 | 20.00 | 16.42 ms | 3.33 cores | 1366 MiB |
-| HorizonGuard 1.0.58* | 20.00 | 10.15 ms | N/A | N/A |
+| HorizonGuard 1.1.22 newer| 20.00 | 16.42 ms | 3.33 cores | 1366 MiB |
+| HorizonGuard 1.0.58* older | 20.00 | 10.15 ms | N/A | N/A |
 
 *Version 1.0.58 was tested using pre-generated terrain.*
 
