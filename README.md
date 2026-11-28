@@ -111,6 +111,9 @@ The median tick time remained below the 50 ms budget for 20 TPS, leaving approxi
 Lower is better. Historical tests use different client counts, terrain conditions and tick-time statistics, so the chart shows recorded results rather than a controlled speed comparison between every version. The broken 1.0.58 build is excluded.
 
 <details>
+
+## These results are doing different tests and are messured differently but there is still a clear performance improvment and it holds up well to vanilla no mods.
+   
 <summary><strong>View historical benchmark data</strong></summary>
 
 <br>
