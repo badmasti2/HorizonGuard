@@ -169,8 +169,8 @@ Source code may be shared with trusted reviewers for inspection. As with any thi
 If you encounter a compatibility issue, performance regression or protection bug, open a [GitHub issue](https://github.com/badmasti2/HorizonGuard/issues) with your HorizonGuard version, HorizonsX version, relevant configuration and reproduction steps. Remove any private information before posting logs.
 ### Development
 
-Developed entirely using OpenAI Codex (GPT-6.2 Sol),
-with extensive human-led testing and optimisation.
+Developed using OpenAI Codex (GPT-6.2 Sol),
+with lots testing and optimisation.
 ---
 
 <div align="center">
