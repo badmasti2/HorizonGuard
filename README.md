@@ -177,3 +177,6 @@ If you encounter a compatibility issue, performance regression or protection bug
 [Releases](https://github.com/badmasti2/HorizonGuard/releases) · [Issues](https://github.com/badmasti2/HorizonGuard/issues)
 
 </div>
+
+
+#### 100% codex vibe coded but spent alot of time on it so its good.
