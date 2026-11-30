@@ -16,7 +16,7 @@ Native Windows plugin that conceals hidden world information before it reaches t
 
 ---
 
-#### Currently working on a honeypot base addon so if a player mines to it they get flagged and admins can watch them and retest them with a custom honeypot base spawn command to see if they go for it.
+##### The version that is currently out is very good and i will stop working on this for a while, But if theres any bugs or anything that could be improved put it in issues and il fix/change if its a good idea.
 
 ## Overview
 
