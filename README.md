@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/benchmark-1.1.22-2563eb?style=flat-square" alt="Benchmark version 1.1.22">
+  <img src="https://img.shields.io/badge/benchmark-1.1.22%20admin-2563eb?style=flat-square" alt="Benchmark build 1.1.22 admin">
   <img src="https://img.shields.io/badge/language-Rust-c56a35?style=flat-square&amp;logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/status-maintenance-64748b?style=flat-square" alt="Maintenance">
 </p>
@@ -31,6 +31,25 @@
   HorizonGuard filters the world information sent to each player before it reaches their client, without changing the actual world simulation.
 </p>
 
+## Installation
+
+| Component | Requirement |
+| --- | --- |
+| OS | Windows x64 |
+| Server | [HorizonX](https://github.com/SaphirePay/HorizonX) |
+| Minecraft | Java Edition 26.3 (documented target) |
+| Native component | `paper_events` |
+
+1. Download the Windows x64 build from [HorizonX releases](https://github.com/SaphirePay/HorizonX/releases), extract it and launch `HorizonX.exe`.
+2. For a new server, launch Minecraft Java Edition 26.3 once on the host PC, then create a server through the HorizonX launcher.
+3. Confirm that the native `paper_events` component is available.
+4. Stop the server and download the DLL from the [latest HorizonGuard release](https://github.com/badmasti2/HorizonGuard/releases/latest).
+5. Place the DLL in the server's `plugins` directory, replacing the existing HorizonGuard DLL if upgrading.
+6. Start the server and check the console for `HorizonGuard Native applied config.yml`.
+7. Join with a matching client and confirm protection works.
+
+The tested ViaProxy setup additionally requires separate block-entity and lighting filters on the proxy.
+
 <h2 align="center">Performance at a glance</h2>
 
 <table align="center">
@@ -42,7 +61,7 @@
   </tr>
 </table>
 
-<p align="center"><sub>Version 1.1.22, compared with vanilla HorizonX in one five-minute run per configuration.</sub></p>
+<p align="center"><sub>HorizonGuard 1.1.22 admin build, compared with vanilla HorizonX in one five-minute run per configuration.</sub></p>
 
 <h2 align="center">Documentation</h2>
 
@@ -72,7 +91,7 @@
 - Locator updates, supported particles, block events and redstone effects.
 - Artificial block-light filtering with optional recurring Night Vision.
 - Supported directional audio handling; received positional sound packets can still disclose their source coordinates.
-- Optional **Magic Anti Leak 5.3** resource pack for texture-based location privacy.
+- Optional per-player resource pack support. [Magic Anti Leak 5.3](https://modrinth.com/resourcepack/anti-leak-texturepack/version/DUxyp330) is one option for texture-based location privacy.
 
 All protection operates on outgoing information. The saved world, inventories, mob AI and redstone continue operating normally.
 
@@ -81,11 +100,11 @@ All protection operates on outgoing information. The saved world, inventories, m
 ---
 
 <details>
-<summary><b>Performance — 66 clients, 20 TPS</b></summary>
+<summary><b>Performance — 66 clients, 20.00 average TPS</b></summary>
 
-### HorizonGuard 1.1.22 vs vanilla HorizonX
+### HorizonGuard 1.1.22 admin build vs vanilla HorizonX
 
-| Server metric | Vanilla, no plugin | HorizonGuard 1.1.22 |
+| Server metric | Vanilla, no plugin | HorizonGuard 1.1.22 admin build |
 | --- | ---: | ---: |
 | Average tick time | 15.29 ms | 18.73 ms |
 | Median tick time | 12.94 ms | 16.42 ms |
@@ -133,30 +152,6 @@ Pre-generating frequently explored terrain can reduce live chunk-generation cost
 ---
 
 <details>
-<summary><b>Installation</b></summary>
-
-| Component | Requirement |
-| --- | --- |
-| OS | Windows x64 |
-| Server | [HorizonX](https://github.com/SaphirePay/HorizonX) |
-| Minecraft | Java Edition 26.3 (documented target) |
-| Native component | `paper_events` |
-
-1. Download the Windows x64 build from [HorizonX releases](https://github.com/SaphirePay/HorizonX/releases), extract it and launch `HorizonX.exe`.
-2. For a new server, launch Minecraft Java Edition 26.3 once on the host PC, then create a server through the HorizonX launcher.
-3. Confirm that the native `paper_events` component is available.
-4. Stop the server and download the DLL from the [latest HorizonGuard release](https://github.com/badmasti2/HorizonGuard/releases/latest).
-5. Place the DLL in the server's `plugins` directory, replacing the existing HorizonGuard DLL if upgrading.
-6. Start the server and check the console for `HorizonGuard Native applied config.yml`.
-7. Join with a matching client and confirm protection works.
-
-The tested ViaProxy setup additionally requires separate block-entity and lighting filters on the proxy.
-
-</details>
-
----
-
-<details>
 <summary><b>Configuration and optimisation</b></summary>
 
 Configuration is generated at `plugins/HorizonGuardNative/config.yml`. Legacy `config.cfg` values are carried over where applicable.
@@ -172,11 +167,19 @@ HorizonGuard uses cached block facts and sightline results, bounded scan budgets
 <details>
 <summary><b>Commands</b></summary>
 
+These commands are available in HorizonGuard 1.1.23 and later.
+
+### Optional resource pack setup
+
+1. Open the generated resource-pack settings at `plugins/HorizonGuardNative/resource-pack.json` in your server's plugins folder.
+2. Set `url` to a direct HTTPS download for the pack ZIP. Set `sha1` to the optional SHA-1 checksum to verify the download.
+3. Save the file, then run `/hgpack on` in-game. You can remove the pack with `/hgpack off`.
+
 ### All players
 
 | Command | Description |
 | --- | --- |
-| `/hgpack` or `/hgpack on` | Offers the optional Magic Anti Leak resource pack. |
+| `/hgpack` or `/hgpack on` | Offers the configured resource pack to your client. |
 | `/hgpack off` | Removes the optional pack. |
 
 ### Operators only
