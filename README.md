@@ -1,31 +1,55 @@
-<div align="center">
+<h1 align="center">HorizonGuard Native</h1>
 
-# HorizonGuard Native
+<p align="center">
+  <b>Protect the information, not the client.</b><br>
+  Native server-side anti-freecam, anti-X-ray, anti-ESP and automatic base protection for HorizonX.
+</p>
 
-**Protect the information, not the client.**
+<p align="center">
+  <a href="https://github.com/badmasti2/HorizonGuard/releases/latest"><img src="https://img.shields.io/badge/Download-HorizonGuard-238636?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download HorizonGuard"></a>
+</p>
 
-![Version](https://img.shields.io/badge/benchmark-1.1.22-blue) ![Rust](https://img.shields.io/badge/language-Rust-orange) ![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue) ![Status](https://img.shields.io/badge/status-maintenance-inactive)
+<p align="center">
+  <sub>Windows x64 · Native DLL · No client-side anti-cheat required</sub>
+</p>
 
-Native server-side anti-freecam, anti-X-ray, anti-ESP and automatic base protection for HorizonX.
+<p align="center">
+  <img src="https://img.shields.io/badge/benchmark-1.1.22-2563eb?style=flat-square" alt="Benchmark version 1.1.22">
+  <img src="https://img.shields.io/badge/language-Rust-c56a35?style=flat-square&amp;logo=rust" alt="Rust">
+  <img src="https://img.shields.io/badge/status-maintenance-64748b?style=flat-square" alt="Maintenance">
+</p>
 
-[Download latest release](https://github.com/badmasti2/HorizonGuard/releases/latest) · [HorizonX](https://github.com/SaphirePay/HorizonX) · [Report an issue](https://github.com/badmasti2/HorizonGuard/issues)
-
-</div>
+<p align="center">
+  <a href="https://github.com/badmasti2/HorizonGuard/releases"><b>Releases</b></a> ·
+  <a href="https://github.com/SaphirePay/HorizonX"><b>HorizonX</b></a> ·
+  <a href="https://github.com/badmasti2/HorizonGuard/issues"><b>Report an issue</b></a>
+</p>
 
 ---
 
-HorizonGuard filters the world information sent to each player before it reaches their client, without changing the actual world simulation.
+<p align="center">
+  HorizonGuard filters the world information sent to each player before it reaches their client, without changing the actual world simulation.
+</p>
 
-| 66 benchmark clients | Average TPS | Additional average tick time | Outbound bandwidth |
-| :---: | :---: | :---: | :---: |
-| **66** | **20.00** | **+3.44 ms** | **−58.4%** |
+<h2 align="center">Performance at a glance</h2>
 
-*Version 1.1.22, compared with vanilla HorizonX in one five-minute run per configuration.*
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h2>66</h2><b>Benchmark clients</b></td>
+    <td align="center" width="25%"><h2>20.00</h2><b>Average TPS</b></td>
+    <td align="center" width="25%"><h2>+3.44 ms</h2><b>Average tick time</b></td>
+    <td align="center" width="25%"><h2>−58.4%</h2><b>Outbound bandwidth</b></td>
+  </tr>
+</table>
 
-Click any section below to expand or collapse it.
+<p align="center"><sub>Version 1.1.22, compared with vanilla HorizonX in one five-minute run per configuration.</sub></p>
+
+<h2 align="center">Documentation</h2>
+
+<p align="center"><sub>Click any section below to expand or collapse it.</sub></p>
 
 <details>
-<summary><strong>Features</strong></summary>
+<summary><b>🛡️ &nbsp; Features</b></summary>
 
 ### Terrain and bases
 
@@ -54,8 +78,10 @@ All protection operates on outgoing information. The saved world, inventories, m
 
 </details>
 
+---
+
 <details>
-<summary><strong>Performance — 66 clients, 20 TPS</strong></summary>
+<summary><b>📊 &nbsp; Performance — 66 clients, 20 TPS</b></summary>
 
 ### HorizonGuard 1.1.22 vs vanilla HorizonX
 
@@ -104,8 +130,10 @@ Pre-generating frequently explored terrain can reduce live chunk-generation cost
 
 </details>
 
+---
+
 <details>
-<summary><strong>Installation</strong></summary>
+<summary><b>📦 &nbsp; Installation</b></summary>
 
 | Component | Requirement |
 | --- | --- |
@@ -126,8 +154,10 @@ The tested ViaProxy setup additionally requires separate block-entity and lighti
 
 </details>
 
+---
+
 <details>
-<summary><strong>Configuration and optimisation</strong></summary>
+<summary><b>⚙️ &nbsp; Configuration and optimisation</b></summary>
 
 Configuration is generated at `plugins/HorizonGuardNative/config.yml`. Legacy `config.cfg` values are carried over where applicable.
 
@@ -137,8 +167,10 @@ HorizonGuard uses cached block facts and sightline results, bounded scan budgets
 
 </details>
 
+---
+
 <details>
-<summary><strong>Commands</strong></summary>
+<summary><b>⌨️ &nbsp; Commands</b></summary>
 
 ### All players
 
@@ -169,8 +201,10 @@ Exemptions expire on restart and can be used with spectator mode for investigati
 
 </details>
 
+---
+
 <details>
-<summary><strong>Source, security and compatibility</strong></summary>
+<summary><b>🔒 &nbsp; Source, security and compatibility</b></summary>
 
 HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Source code is private and may be shared with trusted reviewers.
 
@@ -182,8 +216,10 @@ Protection depends on configuration, filtering correctness and compatibility. No
 
 </details>
 
+---
+
 <details>
-<summary><strong>Development and support</strong></summary>
+<summary><b>🛠️ &nbsp; Development and support</b></summary>
 
 **Maintenance mode.** Future work primarily focuses on bug fixes, security issues, compatibility and performance regressions.
 
@@ -200,10 +236,12 @@ Open a [GitHub issue](https://github.com/badmasti2/HorizonGuard/issues) with you
 
 ---
 
-<div align="center">
+<p align="center">
+  <b>HorizonGuard Native</b><br>
+  <sub>Server-side world information protection for HorizonX</sub>
+</p>
 
-**HorizonGuard Native** · Server-side world information protection for HorizonX
-
-[Releases](https://github.com/badmasti2/HorizonGuard/releases) · [Issues](https://github.com/badmasti2/HorizonGuard/issues)
-
-</div>
+<p align="center">
+  <a href="https://github.com/badmasti2/HorizonGuard/releases"><b>Releases</b></a> ·
+  <a href="https://github.com/badmasti2/HorizonGuard/issues"><b>Issues</b></a>
+</p>
