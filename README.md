@@ -25,10 +25,16 @@
   <a href="https://github.com/badmasti2/HorizonGuard/issues"><b>Report an issue</b></a>
 </p>
 
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#performance-at-a-glance">Performance</a> ·
+  <a href="#documentation">Features &amp; documentation</a>
+</p>
+
 ---
 
 <p align="center">
-  HorizonGuard filters the world information sent to each player before it reaches their client, without changing the actual world simulation.
+  HorizonGuard is a server-side Minecraft security plugin for HorizonX. It protects hidden resources, storage and player bases from X-ray, ESP and freecam by filtering concealed world information before it reaches each client. The actual world continues to operate normally.
 </p>
 
 ## Installation
@@ -56,7 +62,7 @@ The tested ViaProxy setup additionally requires separate block-entity and lighti
   <tr>
     <td align="center" width="25%"><h2>66</h2><b>Benchmark clients</b></td>
     <td align="center" width="25%"><h2>20.00</h2><b>Average TPS</b></td>
-    <td align="center" width="25%"><h2>+3.44 ms</h2><b>Average tick time</b></td>
+    <td align="center" width="25%"><h2>+3.44 ms</h2><b>Additional average tick time</b></td>
     <td align="center" width="25%"><h2>−58.4%</h2><b>Outbound bandwidth</b></td>
   </tr>
 </table>
@@ -75,7 +81,7 @@ HorizonGuard decides what each player can see using their position on the server
 | What could leak | What HorizonGuard does |
 | --- | --- |
 | **Caves and bases through freecam** | Hides underground areas outside the player's view. It looks for enclosed rooms with signs of a build, such as placed blocks or groups of containers. A hidden base looks like solid rock until that player gets close enough or has a clear view inside. |
-| **Ores through X-ray** | Sends ordinary rock in place of buried ore. Exposed ore can appear when it touches air and is close enough. Ore inside a masked area stays hidden with the area. |
+| **Ores through X-ray** | Sends ordinary rock in place of buried ore. Exposed ore can appear when it has an exposed face and meets the configured distance and visibility requirements. Ore inside a masked area stays hidden with the area. |
 | **Chests and spawners through ESP** | Makes hidden containers and spawners look like ordinary blocks and filters the extra block data that could give them away. |
 | **Clues through walls** | Filters supported lighting, particles, block activity, mob and locator updates that could give away a hidden room. Directional sounds can still give away their source when enabled. |
 
@@ -103,8 +109,8 @@ HorizonGuard decides what each player can see using their position on the server
 
 ### Secondary information filters
 
-- Block-entity metadata and hidden mob tracking.
-- Locator updates, supported particles, block events and redstone effects.
+- Filters block-entity metadata and hides mobs inside concealed areas.
+- Filters locator updates, supported particles, block events and redstone effects.
 - Artificial block-light filtering with optional recurring Night Vision.
 - Supported directional audio handling; received positional sound packets can still disclose their source coordinates.
 - Optional per-player resource pack support. [Magic Anti Leak 5.3](https://modrinth.com/resourcepack/anti-leak-texturepack/version/DUxyp330) is one option for texture-based location privacy.
@@ -151,7 +157,7 @@ Vanilla       ██████████████████████
 HorizonGuard  █████████                4.57 Mbps
 ```
 
-### Methodology
+### Test environment and methodology
 
 - AMD Ryzen 7 7800X3D, 16 GiB RAM.
 - Same HorizonX engine, fresh worlds with identical seeds, view distance 10 and simulation distance 3.
@@ -161,7 +167,7 @@ HorizonGuard  █████████                4.57 Mbps
 
 Tick-time percentiles use individual ticks across the full run. Lowest TPS is the lowest 10-second sample. CPU, RAM and GPU measurements cover only the server process; bandwidth covers only benchmark connections.
 
-Vanilla means HorizonX without HorizonGuard, not Mojang's server. These single-run simulated-client results include normal run-to-run variation and do not establish maximum player capacity. Real-world performance may differ.
+Vanilla means HorizonX without HorizonGuard, not Mojang's server. These single-run simulated-client results include normal run-to-run variation and do not establish maximum player capacity or long-term stability. Real-world performance may differ.
 
 Pre-generating frequently explored terrain can reduce live chunk-generation costs.
 
@@ -225,15 +231,22 @@ Exemptions expire on restart and can be used with spectator mode for investigati
 ---
 
 <details>
-<summary><b>Source, security and compatibility</b></summary>
+<summary><b>Security, limitations and compatibility</b></summary>
 
-HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Source code is private and may be shared with trusted reviewers.
+HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Its source code is private to make the protection logic less straightforward to study and target, and may be shared with trusted reviewers.
 
 A modified client cannot directly display protected block data that it has never received. The primary security mechanism is server-side filtering, not implementation secrecy; compiled binaries can still be reverse-engineered.
 
-Protection depends on configuration, filtering correctness and compatibility. No system guarantees the absence of undiscovered leaks. The optional resource pack and supported positional audio have their own limitations.
+### Known limitations
 
-**Compatibility notice:** An interaction with an unidentified plugin has previously been observed during chunk-hiding tests. Test plugins that modify chunk data, lighting or entity tracking before deploying to production.
+- Protection depends on configuration, correct filtering and compatibility. No system guarantees the absence of undiscovered bugs or information leaks.
+- Some vanilla base-finding techniques, including ender pearl glitches, no longer work as expected.
+- Supported positional audio remains audible at normal hearing distances and can disclose sound source coordinates to modified clients.
+- Texture-based location privacy depends on players using an appropriate optional resource pack.
+- The tested ViaProxy setup requires separate block-entity and lighting filters on the proxy.
+- An interaction with an unidentified plugin has previously been observed during chunk-hiding tests. Test plugins that modify chunk data, lighting or entity tracking before deploying to production.
+
+Use the developer testing section below to distinguish tested protections from the intended behaviour described in the feature list.
 
 </details>
 
@@ -252,9 +265,9 @@ Testing has covered:
 - Hidden mob tracking and locator updates.
 - Artificial lighting, particles, block updates and redstone effects.
 
-No unintended leaks were reported in the successful tests of these protections. Supported positional audio remains an intentional limitation, and texture-based location privacy depends on the optional resource pack.
+Developer testing has not identified unintended leaks in the successful tests of the protections listed above. Supported positional audio remains an intentional limitation, and texture-based location privacy depends on the optional resource pack.
 
-But the audio thats played from the hidden bases is only able to be heared if your within normal gameplay hearing range so its to keep vanilla gameplay legit.
+Supported sounds from hidden bases remain audible within their normal gameplay hearing range to preserve the vanilla experience. Modified clients can still read the source coordinates of positional sound packets they receive.
 
 These are developer-run tests, not an independent security audit. Results apply to the tested configurations and do not guarantee protection against undiscovered bugs or leaks.
 
