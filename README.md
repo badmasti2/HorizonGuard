@@ -68,6 +68,22 @@ The tested ViaProxy setup additionally requires separate block-entity and lighti
 <p align="center"><sub>Click any section below to expand or collapse it.</sub></p>
 
 <details>
+<summary><b>How HorizonGuard blocks leaks</b></summary>
+
+HorizonGuard decides what each player can see using their position on the server. It sends ordinary-looking terrain in place of hidden blocks. The real blocks stay in the world.
+
+| What could leak | What HorizonGuard does |
+| --- | --- |
+| **Caves and bases through freecam** | Hides underground areas outside the player's view. It looks for enclosed rooms with signs of a build, such as placed blocks or groups of containers. A hidden base looks like solid rock until that player gets close enough or has a clear view inside. |
+| **Ores through X-ray** | Sends ordinary rock in place of buried ore. Exposed ore can appear when it touches air and is close enough. Ore inside a masked area stays hidden with the area. |
+| **Chests and spawners through ESP** | Makes hidden containers and spawners look like ordinary blocks and filters the extra block data that could give them away. |
+| **Clues through walls** | Filters supported lighting, particles, block activity, mob and locator updates that could give away a hidden room. Directional sounds can still give away their source when enabled. |
+
+</details>
+
+---
+
+<details>
 <summary><b>Features</b></summary>
 
 ### Terrain and bases
