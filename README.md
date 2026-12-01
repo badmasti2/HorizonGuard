@@ -252,6 +252,8 @@ Testing has covered:
 
 No unintended leaks were reported in the successful tests of these protections. Supported positional audio remains an intentional limitation, and texture-based location privacy depends on the optional resource pack.
 
+But the audio thats played from the hidden bases is only able to be heared if your within normal gameplay hearing range so its to keep vanilla gameplay legit.
+
 These are developer-run tests, not an independent security audit. Results apply to the tested configurations and do not guarantee protection against undiscovered bugs or leaks.
 
 </details>
