@@ -2,182 +2,207 @@
 
 # HorizonGuard Native
 
-**Server-side anti-ESP, anti-X-ray and base protection for HorizonsX.**
+**Protect the information, not the client.**
 
-Native Windows plugin that conceals hidden world information before it reaches the client.
+![Version](https://img.shields.io/badge/benchmark-1.1.22-blue) ![Rust](https://img.shields.io/badge/language-Rust-orange) ![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue) ![Status](https://img.shields.io/badge/status-maintenance-inactive)
 
-[Download latest release](https://github.com/badmasti2/HorizonGuard/releases/latest) · [HorizonsX](https://github.com/SaphirePay/HorizonX) · [Report an issue](https://github.com/badmasti2/HorizonGuard/issues)
+Native server-side anti-freecam, anti-X-ray, anti-ESP and automatic base protection for HorizonX.
 
-`Windows x64` · `Minecraft Java 26.3` · `Native DLL`
-
-[Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Performance](#performance) · [Source and security](#source-and-security)
+[Download latest release](https://github.com/badmasti2/HorizonGuard/releases/latest) · [HorizonX](https://github.com/SaphirePay/HorizonX) · [Report an issue](https://github.com/badmasti2/HorizonGuard/issues)
 
 </div>
 
 ---
 
-##### The version that is currently out is very good and i will stop working on this for a while, But if theres any bugs or anything that could be improved put it in issues and il fix/change if its a good idea.
+HorizonGuard filters the world information sent to each player before it reaches their client, without changing the actual world simulation.
 
-## Overview
+| 66 benchmark clients | Average TPS | Additional average tick time | Outbound bandwidth |
+| :---: | :---: | :---: | :---: |
+| **66** | **20.00** | **+3.44 ms** | **−58.4%** |
 
-HorizonGuard is a native server-side protection plugin for HorizonsX. It filters the world information sent to each player, making concealed bases, buried ores and hidden storage harder to discover using client-side cheats.
+*Version 1.1.22, compared with vanilla HorizonX in one five-minute run per configuration.*
 
-Unlike a client-side cheat detector, HorizonGuard focuses on limiting the information available to the client in the first place.
+Click any section below to expand or collapse it.
 
-## Features
+<details>
+<summary><strong>Features</strong></summary>
 
-| Protection | Description |
-| :--- | :--- |
-| **Anti-freecam & base concealment** | Masks concealed underground areas and likely bases individually for each player. Hidden areas can appear as deepslate until the configured visibility conditions are met. |
-| **Anti-X-ray & ore ESP** | Conceals buried ores and ancient debris until the configured reveal rules are satisfied. Supports exposure-based rules and additional culling. |
-| **Storage & spawner protection** | Disguises hidden chests, other containers and spawners as ordinary blocks until the server determines that they should be visible. |
-| **Overworld terrain protection** | Masks eligible terrain below configurable height cutoffs. |
-| **Live configuration** | Adjust protection toggles, reveal distances, scan limits, timings and disguise materials without restarting the server. |
+### Terrain and bases
 
-## Installation
+- Per-player anti-freecam and underground terrain masking using server-side position, cave connectivity and sightlines.
+- Surface-aware protection and dimension-aware block disguises.
+- Automatic base detection, individual reveals, block-change rescans and persistent classification.
+- Enhanced underground join scanning with bounded work.
 
-### Requirements
+### Ores, storage and spawners
+
+- Anti-X-ray and ore ESP protection, including ancient debris.
+- Exposure and distance-based ore reveals, including cross-chunk updates.
+- Storage ESP protection for chests, barrels, shulker boxes, ender chests, hoppers, dispensers and droppers.
+- Movement prediction and placement grace periods to reduce pop-in.
+- Individual spawner protection and optional natural dungeon-room masking.
+
+### Secondary information filters
+
+- Block-entity metadata and hidden mob tracking.
+- Locator updates, supported particles, block events and redstone effects.
+- Artificial block-light filtering with optional recurring Night Vision.
+- Supported directional audio handling; received positional sound packets can still disclose their source coordinates.
+- Optional **Magic Anti Leak 5.3** resource pack for texture-based location privacy.
+
+All protection operates on outgoing information. The saved world, inventories, mob AI and redstone continue operating normally.
+
+</details>
+
+<details>
+<summary><strong>Performance — 66 clients, 20 TPS</strong></summary>
+
+### HorizonGuard 1.1.22 vs vanilla HorizonX
+
+| Server metric | Vanilla, no plugin | HorizonGuard 1.1.22 |
+| --- | ---: | ---: |
+| Average tick time | 15.29 ms | 18.73 ms |
+| Median tick time | 12.94 ms | 16.42 ms |
+| P95 tick time | 33.91 ms | 39.67 ms |
+| Average TPS | 20.00 | 20.00 |
+| Lowest sampled TPS | 19.80 | 19.52 |
+| Average CPU use | 3.26 cores | 3.46 cores |
+| Peak sampled CPU use | 6.01 cores | 6.16 cores |
+| Average resident RAM | 1,140 MiB | 1,412 MiB |
+| Peak sampled resident RAM | 1,696 MiB | 1,987 MiB |
+| Outbound bandwidth, average / peak | 10.99 / 27.63 Mbps | 4.57 / 12.63 Mbps |
+| Inbound bandwidth, average / peak | 0.065 / 0.070 Mbps | 0.065 / 0.069 Mbps |
+| Server GPU activity | None detected | None detected |
+
+**Average tick time** (lower is better)
+
+```text
+Vanilla       ███████████████      15.29 ms
+HorizonGuard  ███████████████████  18.73 ms
+```
+
+**Average outbound bandwidth** (lower is better)
+
+```text
+Vanilla       ██████████████████████  10.99 Mbps
+HorizonGuard  █████████                4.57 Mbps
+```
+
+### Methodology
+
+- AMD Ryzen 7 7800X3D, 16 GiB RAM.
+- Same HorizonX engine, fresh worlds with identical seeds, view distance 10 and simulation distance 3.
+- Five minutes per configuration; one measured run each.
+- 22 stationary underground clients, 22 stationary surface clients and 22 moving into fresh terrain.
+- All 66 clients remained connected throughout.
+
+Tick-time percentiles use individual ticks across the full run. Lowest TPS is the lowest 10-second sample. CPU, RAM and GPU measurements cover only the server process; bandwidth covers only benchmark connections.
+
+Vanilla means HorizonX without HorizonGuard, not Mojang's server. These single-run simulated-client results include normal run-to-run variation and do not establish maximum player capacity. Real-world performance may differ.
+
+Pre-generating frequently explored terrain can reduce live chunk-generation costs.
+
+</details>
+
+<details>
+<summary><strong>Installation</strong></summary>
 
 | Component | Requirement |
-| :--- | :--- |
-| Operating system | Windows x64 |
-| Server | [HorizonsX](https://github.com/SaphirePay/HorizonX) |
+| --- | --- |
+| OS | Windows x64 |
+| Server | [HorizonX](https://github.com/SaphirePay/HorizonX) |
 | Minecraft | Java Edition 26.3 (documented target) |
 | Native component | `paper_events` |
 
-### Setup
-
-1. Download the Windows x64 build from the [HorizonsX releases page](https://github.com/SaphirePay/HorizonX/releases), extract it and launch `HorizonX.exe`.
-2. For a new server, launch Minecraft Java Edition 26.3 once on the host PC, then create a HorizonsX server through the launcher.
-3. Confirm that the server has the native `paper_events` component available.
+1. Download the Windows x64 build from [HorizonX releases](https://github.com/SaphirePay/HorizonX/releases), extract it and launch `HorizonX.exe`.
+2. For a new server, launch Minecraft Java Edition 26.3 once on the host PC, then create a server through the HorizonX launcher.
+3. Confirm that the native `paper_events` component is available.
 4. Stop the server and download the DLL from the [latest HorizonGuard release](https://github.com/badmasti2/HorizonGuard/releases/latest).
-5. Place the DLL in the server's `plugins` directory. If upgrading, replace the existing HorizonGuard DLL.
-6. Start the server and check the console for the following message:
+5. Place the DLL in the server's `plugins` directory, replacing the existing HorizonGuard DLL if upgrading.
+6. Start the server and check the console for `HorizonGuard Native applied config.yml`.
+7. Join with a matching client and confirm protection works.
 
-   ```text
-   HorizonGuard Native applied config.yml
-   ```
-
-7. Join using a matching Minecraft client and confirm that protection is working.
-
-> [!NOTE]
-> Direct connections use HorizonGuard's built-in filters. If using ViaProxy, the tested proxy setup also requires separate block-entity and lighting filters on the proxy.
-
-> [!WARNING]
-> An interaction with another plugin has been observed during chunk-hiding tests. The specific plugin has not yet been identified. Test compatibility with your own plugin setup before deploying.
-
-## Configuration
-
-HorizonGuard automatically creates its configuration file at:
-
-```text
-plugins/
-└── HorizonGuardNative/
-    └── config.yml
-```
-
-Edit and save `config.yml` to apply changes while the server is running. Existing values from `config.cfg` are carried over when applicable.
-
-Available settings include protection toggles, reveal distances, scanning limits, update timings and disguise materials.
-
----
-
-## Performance
-
-HorizonGuard is designed to provide server-side world concealment while keeping server tick times within a practical budget.
-
-### HorizonGuard 1.1.22 — 66-client stress test
-
-<div align="center">
-
-| Connected clients | Median TPS | Median tick time | Additional tick time |
-| :---: | :---: | :---: | :---: |
-| **66** | **20.00** | **16.42 ms** | **+3.63 ms** |
-
-</div>
-
-Both configurations used fresh worlds with identical seeds. The workload consisted of 22 stationary underground clients, 22 stationary surface clients and 22 clients sprinting into newly generated terrain at simulated player speeds.
-
-| Version | Median TPS | Median tick time | CPU usage | RAM |
-| :--- | ---: | ---: | ---: | ---: |
-| Vanilla (HorizonsX) | 20.00 | 12.79 ms | 3.05 cores | 1,080 MiB |
-| **HorizonGuard 1.1.22** | **20.00** | **16.42 ms** | **3.33 cores** | **1,366 MiB** |
-| Difference | 0.00 | +3.63 ms (+28.4%) | +9.2% | +286 MiB (+26.5%) |
-
-The median tick time remained below the 50 ms budget for 20 TPS, leaving approximately 67% of that budget unused at the median. All 66 clients remained connected at every measurement, and moving clients covered the same average distance in both configurations. Each configuration was tested once, so these results are indicative rather than definitive.
-
-### Historical tick-time benchmarks
-
-![HorizonGuard historical tick-time bar chart](performance-history.svg)
-
-Lower is better. Historical tests use different client counts, terrain conditions and tick-time statistics, so the chart shows recorded results rather than a controlled speed comparison between every version. The broken 1.0.58 build is excluded.
-
-<details>
-<summary><strong>View historical benchmark data</strong></summary>
-
-These results come from different tests and were measured using different statistics. Some historical tests suggest performance improvements, but the data does not establish a consistent version-to-version speed increase. The 66-client test indicates an additional 3.63 ms of median tick time over vanilla.
-
-| Version | Simulated clients | Statistic | Tick time |
-| :--- | ---: | :--- | ---: |
-| 1.0.29 | 7 | Mean | 11.36 ms |
-| 1.0.30 | 7 | Mean | 11.70 ms |
-| 1.0.45 | 10 | Mean | 90.62 ms |
-| 1.0.46 | 10 | Mean | 47.16 ms |
-| 1.0.47 | 20 | P95 | 43.09 ms |
-| 1.0.47 | 30 | P95 | 74.46 ms |
-| 1.0.48 | 30 | P95 | 53.19 ms |
-| Vanilla (HorizonsX) | 66 | Median | 12.79 ms |
-| **1.1.22** | **66** | **Median** | **16.42 ms** |
-
-The listed 30-client P95 result decreased from 74.46 ms (1.0.47) to 53.19 ms (1.0.48), but an alternate 30-client test reported an increase from 54.46 ms to 63.19 ms. These mixed results do not establish a consistent improvement. Only the final two rows are a matched vanilla-versus-plugin comparison.
+The tested ViaProxy setup additionally requires separate block-entity and lighting filters on the proxy.
 
 </details>
 
 <details>
-<summary><strong>View test environment and methodology</strong></summary>
+<summary><strong>Configuration and optimisation</strong></summary>
 
-<br>
+Configuration is generated at `plugins/HorizonGuardNative/config.yml`. Legacy `config.cfg` values are carried over where applicable.
 
-| Component | Test configuration |
-| :--- | :--- |
-| CPU | AMD Ryzen 7 7800X3D (8 cores, 16 threads) |
-| RAM | 16 GiB |
-| OS | Windows 11 Pro, 64-bit |
-| Server | HorizonsX |
-| View distance | 10 chunks |
-| Simulation distance | 3 chunks |
-| Test duration | 5 minutes per configuration |
+Configure protection toggles, reveal distances, disguises, scan budgets, update intervals and visibility behaviour. Valid changes apply live; invalid edits retain the previous working settings. Operators can also run `/hgadmin reload`.
 
-The server and simulated clients ran on the same PC. For the 66-client test, each configuration was tested once, with 30 average tick-time samples collected at 10-second intervals. The reported median is the median of those samples. CPU and memory measurements represent the entire server process.
-
-Simulated clients are not a substitute for all real-player interactions. Actual performance may vary with hardware, player activity, world complexity and other plugins.
+HorizonGuard uses cached block facts and sightline results, bounded scan budgets, batched updates, adaptive background scheduling, prioritised reveals and chunk coverage checks. No dedicated GPU is required.
 
 </details>
 
-### Performance recommendations
+<details>
+<summary><strong>Commands</strong></summary>
 
-Pre-generate frequently explored terrain where practical. This reduces live chunk-generation costs and leaves more processing capacity for gameplay and protection.
+### All players
 
-## Source and security
+| Command | Description |
+| --- | --- |
+| `/hgpack` or `/hgpack on` | Offers the optional Magic Anti Leak resource pack. |
+| `/hgpack off` | Removes the optional pack. |
 
-HorizonGuard is distributed as a compiled Windows DLL. The source code is kept private to make the protection logic less straightforward to study and target.
+### Operators only
 
-A compiled binary can still be reverse-engineered. The primary security mechanism is server-side filtering of hidden information, not the secrecy of the implementation.
+| Command | Description |
+| --- | --- |
+| `/hgadmin` or `/hgadmin help` | Lists admin commands. |
+| `/hgadmin status` | Shows tick time, scan queues and chunk filter totals. |
+| `/hgadmin exemptions` | Lists exempt players. |
+| `/hgadmin inspect <username>` | Shows player protection and filtering diagnostics. |
+| `/hgadmin refresh <username>` | Queues a nearby chunk refresh. |
+| `/hgadmin chunk` | Samples mob and block-entity tick cost; run again after a few seconds for results. |
+| `/hgadmin reload` | Validates and applies configuration. |
+| `/hgexempt <username>` | Temporarily bypasses filtering for an online player. |
+| `/hgunexempt <username>` | Restores filtering and refreshes the online player's view. |
+| `/hgbase` or `/hgbase status` | Shows tracked bases, scan queues and deferred chunks. |
+| `/hgbase here` | Shows tracked bases intersecting your chunk. |
+| `/hgbase rescan` | Queues a local base rescan. |
+| `/horizonguardnative` or `/horizonguardnative status` | Shows chunk rewrite and base scan totals. |
 
-Source code may be shared with trusted reviewers for inspection. As with any third-party server plugin, use a trusted release and test it before deploying to a production server.
+Exemptions expire on restart and can be used with spectator mode for investigations. Tab completion is available for supported commands, subcommands and usernames.
 
-## Support
+</details>
 
-If you encounter a compatibility issue, performance regression or protection bug, open a [GitHub issue](https://github.com/badmasti2/HorizonGuard/issues) with your HorizonGuard version, HorizonsX version, relevant configuration and reproduction steps. Remove any private information before posting logs.
-### Development
+<details>
+<summary><strong>Source, security and compatibility</strong></summary>
 
-Developed using OpenAI Codex (GPT-6.2 Sol),
-with lots testing and optimisation.
+HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Source code is private and may be shared with trusted reviewers.
+
+A modified client cannot directly display protected block data that it has never received. The primary security mechanism is server-side filtering, not implementation secrecy; compiled binaries can still be reverse-engineered.
+
+Protection depends on configuration, filtering correctness and compatibility. No system guarantees the absence of undiscovered leaks. The optional resource pack and supported positional audio have their own limitations.
+
+**Compatibility notice:** An interaction with an unidentified plugin has previously been observed during chunk-hiding tests. Test plugins that modify chunk data, lighting or entity tracking before deploying to production.
+
+</details>
+
+<details>
+<summary><strong>Development and support</strong></summary>
+
+**Maintenance mode.** Future work primarily focuses on bug fixes, security issues, compatibility and performance regressions.
+
+Open a [GitHub issue](https://github.com/badmasti2/HorizonGuard/issues) with your HorizonGuard and HorizonX versions, relevant configuration, installed plugins, reproduction steps and logs. Remove private information before sharing logs. Report sensitive security issues privately where possible.
+
+### Credits
+
+- HorizonGuard development and testing.
+- [HorizonX](https://github.com/SaphirePay/HorizonX) — native server engine.
+- OpenAI Codex and Anthropic Claude — AI-assisted development.
+- Magic Anti Leak — optional resource pack.
+
+</details>
+
 ---
 
 <div align="center">
 
-**HorizonGuard Native** · Server-side world protection for HorizonsX
+**HorizonGuard Native** · Server-side world information protection for HorizonX
 
 [Releases](https://github.com/badmasti2/HorizonGuard/releases) · [Issues](https://github.com/badmasti2/HorizonGuard/issues)
 
