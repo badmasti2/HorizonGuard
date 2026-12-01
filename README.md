@@ -49,7 +49,7 @@
 <p align="center"><sub>Click any section below to expand or collapse it.</sub></p>
 
 <details>
-<summary><b>🛡️ &nbsp; Features</b></summary>
+<summary><b>Features</b></summary>
 
 ### Terrain and bases
 
@@ -81,7 +81,7 @@ All protection operates on outgoing information. The saved world, inventories, m
 ---
 
 <details>
-<summary><b>📊 &nbsp; Performance — 66 clients, 20 TPS</b></summary>
+<summary><b>Performance — 66 clients, 20 TPS</b></summary>
 
 ### HorizonGuard 1.1.22 vs vanilla HorizonX
 
@@ -133,7 +133,7 @@ Pre-generating frequently explored terrain can reduce live chunk-generation cost
 ---
 
 <details>
-<summary><b>📦 &nbsp; Installation</b></summary>
+<summary><b>Installation</b></summary>
 
 | Component | Requirement |
 | --- | --- |
@@ -157,7 +157,7 @@ The tested ViaProxy setup additionally requires separate block-entity and lighti
 ---
 
 <details>
-<summary><b>⚙️ &nbsp; Configuration and optimisation</b></summary>
+<summary><b>Configuration and optimisation</b></summary>
 
 Configuration is generated at `plugins/HorizonGuardNative/config.yml`. Legacy `config.cfg` values are carried over where applicable.
 
@@ -170,7 +170,7 @@ HorizonGuard uses cached block facts and sightline results, bounded scan budgets
 ---
 
 <details>
-<summary><b>⌨️ &nbsp; Commands</b></summary>
+<summary><b>Commands</b></summary>
 
 ### All players
 
@@ -204,7 +204,7 @@ Exemptions expire on restart and can be used with spectator mode for investigati
 ---
 
 <details>
-<summary><b>🔒 &nbsp; Source, security and compatibility</b></summary>
+<summary><b>Source, security and compatibility</b></summary>
 
 HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Source code is private and may be shared with trusted reviewers.
 
@@ -219,7 +219,7 @@ Protection depends on configuration, filtering correctness and compatibility. No
 ---
 
 <details>
-<summary><b>🛠️ &nbsp; Development and support</b></summary>
+<summary><b>Development and support</b></summary>
 
 **Maintenance mode.** Future work primarily focuses on bug fixes, security issues, compatibility and performance regressions.
 
