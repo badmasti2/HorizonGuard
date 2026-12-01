@@ -56,6 +56,33 @@
 
 The tested ViaProxy setup additionally requires separate block-entity and lighting filters on the proxy.
 
+### Version compatibility
+
+| Item | Version |
+| --- | --- |
+| Benchmark build | HorizonGuard 1.1.22 admin build |
+| Minimum version for the documented commands | HorizonGuard 1.1.23 |
+| Recommended download | [Latest release](https://github.com/badmasti2/HorizonGuard/releases/latest) |
+| Minecraft target | Java Edition 26.3 |
+
+The benchmark measures the 1.1.22 admin build specifically; it is not a new measurement of every subsequent release. Check the release notes for any build-specific requirements. The minimum version for all other protection features has not been established here.
+
+<details>
+<summary><b>Installation troubleshooting</b></summary>
+
+| Problem | What to check |
+| --- | --- |
+| `paper_events` is missing | Confirm that your HorizonX build includes the required native component before loading HorizonGuard. |
+| DLL does not load | Confirm that the server and DLL are Windows x64 builds, that the DLL is in the server's `plugins` directory, and that an older duplicate DLL is not present. |
+| Startup or configuration errors | Check the server console and any logs provided by HorizonX for the relevant error messages. |
+| Unsure whether protection is active | Check the startup confirmation, then use `/hgadmin status` on 1.1.23 or later and test concealment with a non-exempt client. |
+| Unexpected chunk or visibility behaviour | Check exemptions and configuration, then test potentially conflicting plugins individually on a test server. |
+| Problems through ViaProxy | Confirm that the required proxy-side block-entity and lighting filters are configured. |
+
+If the issue persists, include the error messages, versions and reproduction steps when opening an issue.
+
+</details>
+
 <h2 align="center">Performance at a glance</h2>
 
 <table align="center">
@@ -89,7 +116,7 @@ HorizonGuard decides what each player can see using their position on the server
 
 ---
 
-<details>
+<details open>
 <summary><b>Features</b></summary>
 
 ### Terrain and bases
@@ -128,20 +155,20 @@ All protection operates on outgoing information. The saved world, inventories, m
 
 ### HorizonGuard 1.1.22 admin build vs vanilla HorizonX
 
-| Server metric | Vanilla, no plugin | HorizonGuard 1.1.22 admin build |
-| --- | ---: | ---: |
-| Average tick time | 15.29 ms | 18.73 ms |
-| Median tick time | 12.94 ms | 16.42 ms |
-| P95 tick time | 33.91 ms | 39.67 ms |
-| Average TPS | 20.00 | 20.00 |
-| Lowest sampled TPS | 19.80 | 19.52 |
-| Average CPU use | 3.26 cores | 3.46 cores |
-| Peak sampled CPU use | 6.01 cores | 6.16 cores |
-| Average resident RAM | 1,140 MiB | 1,412 MiB |
-| Peak sampled resident RAM | 1,696 MiB | 1,987 MiB |
-| Outbound bandwidth, average / peak | 10.99 / 27.63 Mbps | 4.57 / 12.63 Mbps |
-| Inbound bandwidth, average / peak | 0.065 / 0.070 Mbps | 0.065 / 0.069 Mbps |
-| Server GPU activity | None detected | None detected |
+| Server metric | Vanilla, no plugin | HorizonGuard 1.1.22 admin build | Change vs vanilla |
+| --- | ---: | ---: | ---: |
+| Average tick time | 15.29 ms | 18.73 ms | +22.5% |
+| Median tick time | 12.94 ms | 16.42 ms | +26.9% |
+| P95 tick time | 33.91 ms | 39.67 ms | +17.0% |
+| Average TPS | 20.00 | 20.00 | 0.0% |
+| Lowest sampled TPS | 19.80 | 19.52 | −1.4% |
+| Average CPU use | 3.26 cores | 3.46 cores | +6.1% |
+| Peak sampled CPU use | 6.01 cores | 6.16 cores | +2.5% |
+| Average resident RAM | 1,140 MiB | 1,412 MiB | +23.9% |
+| Peak sampled resident RAM | 1,696 MiB | 1,987 MiB | +17.2% |
+| Outbound bandwidth, average / peak | 10.99 / 27.63 Mbps | 4.57 / 12.63 Mbps | −58.4% / −54.3% |
+| Inbound bandwidth, average / peak | 0.065 / 0.070 Mbps | 0.065 / 0.069 Mbps | 0.0% / −1.4% |
+| Server GPU activity | None detected | None detected | — |
 
 **Average tick time** (lower is better)
 
@@ -230,7 +257,7 @@ Exemptions expire on restart and can be used with spectator mode for investigati
 
 ---
 
-<details>
+<details open>
 <summary><b>Security, limitations and compatibility</b></summary>
 
 HorizonGuard is distributed as a compiled native Windows DLL written in Rust. Its source code is private to make the protection logic less straightforward to study and target, and may be shared with trusted reviewers.
@@ -270,6 +297,22 @@ Developer testing has not identified unintended leaks in the successful tests of
 Supported sounds from hidden bases remain audible within their normal gameplay hearing range to preserve the vanilla experience. Modified clients can still read the source coordinates of positional sound packets they receive.
 
 These are developer-run tests, not an independent security audit. Results apply to the tested configurations and do not guarantee protection against undiscovered bugs or leaks.
+
+### Protection testing matrix
+
+| Protection | Testing status |
+| --- | --- |
+| Freecam and underground terrain / base concealment | Developer-tested |
+| X-ray and ore ESP | Developer-tested |
+| Storage ESP and spawner visibility | Developer-tested |
+| Block-entity metadata and debug overlays | Developer-tested |
+| Hidden mob tracking and locator updates | Developer-tested |
+| Artificial lighting and particles | Developer-tested |
+| Block updates and redstone effects | Developer-tested |
+| Directional audio | Known limitation |
+| Texture-based location privacy | Optional resource pack required |
+
+Developer-tested means the protection was included in the reported tests; it does not imply independent verification or exhaustive coverage. No separate partial-pass results have been documented.
 
 </details>
 
