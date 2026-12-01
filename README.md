@@ -238,6 +238,27 @@ Protection depends on configuration, filtering correctness and compatibility. No
 ---
 
 <details>
+<summary><b>Protection testing and information leaks</b></summary>
+
+HorizonGuard has been tested using a feature-rich modified Minecraft client with dedicated ESP and information-leak detection tools.
+
+Testing has covered:
+
+- Freecam and concealed underground terrain and bases.
+- X-ray, ore ESP, storage ESP and spawner visibility.
+- Block-entity metadata and debug overlays.
+- Hidden mob tracking and locator updates.
+- Artificial lighting, particles, block updates and redstone effects.
+
+No unintended leaks were reported in the successful tests of these protections. Supported positional audio remains an intentional limitation, and texture-based location privacy depends on the optional resource pack.
+
+These are developer-run tests, not an independent security audit. Results apply to the tested configurations and do not guarantee protection against undiscovered bugs or leaks.
+
+</details>
+
+---
+
+<details>
 <summary><b>Development and support</b></summary>
 
 **Maintenance mode.** Future work primarily focuses on bug fixes, security issues, compatibility and performance regressions.
