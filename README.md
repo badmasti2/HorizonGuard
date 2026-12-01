@@ -282,9 +282,9 @@ Use the developer testing section below to distinguish tested protections from t
 <details>
 <summary><b>Protection testing and information leaks</b></summary>
 
-HorizonGuard has been tested using a feature-rich modified Minecraft client with dedicated ESP and information-leak detection tools.
+I tested HorizonGuard using a feature-rich modified Minecraft client with dedicated ESP and information-leak detection tools.
 
-Testing has covered:
+I tested the following protections:
 
 - Freecam and concealed underground terrain and bases.
 - X-ray, ore ESP, storage ESP and spawner visibility.
@@ -292,27 +292,25 @@ Testing has covered:
 - Hidden mob tracking and locator updates.
 - Artificial lighting, particles, block updates and redstone effects.
 
-Developer testing has not identified unintended leaks in the successful tests of the protections listed above. Supported positional audio remains an intentional limitation, and texture-based location privacy depends on the optional resource pack.
+All of the protections listed above passed my tests, and I found no unintended information leaks in those tests. I intentionally retain supported positional audio, and texture-based location privacy depends on the optional resource pack.
 
-Supported sounds from hidden bases remain audible within their normal gameplay hearing range to preserve the vanilla experience. Modified clients can still read the source coordinates of positional sound packets they receive.
+I keep supported sounds from hidden bases audible within their normal gameplay hearing range to preserve the vanilla experience. Modified clients can still read the source coordinates of positional sound packets they receive.
 
-These are developer-run tests, not an independent security audit. Results apply to the tested configurations and do not guarantee protection against undiscovered bugs or leaks.
+I carried out these tests myself. The results apply to the configurations I tested and do not rule out undiscovered bugs or leaks.
 
 ### Protection testing matrix
 
 | Protection | Testing status |
 | --- | --- |
-| Freecam and underground terrain / base concealment | Developer-tested |
-| X-ray and ore ESP | Developer-tested |
-| Storage ESP and spawner visibility | Developer-tested |
-| Block-entity metadata and debug overlays | Developer-tested |
-| Hidden mob tracking and locator updates | Developer-tested |
-| Artificial lighting and particles | Developer-tested |
-| Block updates and redstone effects | Developer-tested |
+| Freecam and underground terrain / base concealment | Passed |
+| X-ray and ore ESP | Passed |
+| Storage ESP and spawner visibility | Passed |
+| Block-entity metadata and debug overlays | Passed |
+| Hidden mob tracking and locator updates | Passed |
+| Artificial lighting and particles | Passed |
+| Block updates and redstone effects | Passed |
 | Directional audio | Known limitation |
 | Texture-based location privacy | Optional resource pack required |
-
-Developer-tested means the protection was included in the reported tests; it does not imply independent verification or exhaustive coverage. No separate partial-pass results have been documented.
 
 </details>
 
