@@ -111,6 +111,8 @@ HorizonGuard decides what each player can see using their position on the server
 
 All protection operates on outgoing information. The saved world, inventories, mob AI and redstone continue operating normally.
 
+**Gameplay trade-off:** HorizonGuard also prevents some vanilla base-finding methods, such as ender pearl glitches, because preserving these methods would expose information that cheat clients could exploit.
+
 </details>
 
 ---
