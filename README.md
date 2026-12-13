@@ -1,6 +1,6 @@
 <h1 align="center">HorizonGuard Native</h1>
 
-# Porting this to java.
+<h1 align="center">Porting this to java.</h1>
 
 <p align="center">
   <b>Protect the information, not the client.</b><br>
